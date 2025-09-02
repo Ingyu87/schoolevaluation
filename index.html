@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학교평가 안내</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Noto Sans KR 폰트 적용 */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* 스크롤 애니메이션을 위한 초기 상태 */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        /* 스크롤 시 나타나는 효과 */
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 활성 버튼 스타일 */
+        .tab-btn.active {
+            background-color: #10B981; /* Emerald 500 */
+            color: white;
+            font-weight: 700;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        /* 네비게이션 클릭 시 헤더에 가려지지 않도록 오프셋 추가 */
+        .scroll-target {
+            scroll-margin-top: 5rem; /* 80px */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 상단 고정 헤더 -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-emerald-600">학교평가 길라잡이</h1>
+            <div id="nav-menu" class="hidden md:flex space-x-4 text-sm lg:text-base">
+                <a href="#section1" class="text-gray-600 hover:text-emerald-500 transition">소개</a>
+                <a href="#section2" class="text-gray-600 hover:text-emerald-500 transition">참여자</a>
+                <a href="#section3" class="text-gray-600 hover:text-emerald-500 transition">필요성</a>
+                <a href="#section4" class="text-gray-600 hover:text-emerald-500 transition">참여방법</a>
+                <a href="#section5" class="text-gray-600 hover:text-emerald-500 transition">결과활용</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <!-- 대상 사용자 선택 섹션 -->
+        <section class="text-center bg-white p-6 rounded-2xl shadow-lg mb-12 scroll-animate">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">누구신가요?</h2>
+            <p class="text-gray-600 mb-6">안내받고 싶은 대상을 선택해주세요. 맞춤형 정보를 보여드립니다.</p>
+            <div id="user-type-selector" class="inline-flex rounded-lg shadow-sm">
+                <button data-type="parent" class="tab-btn active px-6 py-3 text-lg rounded-l-lg bg-gray-200 hover:bg-emerald-400 hover:text-white">
+                    <span class="mr-2">👨‍👩‍👧‍👦</span>학부모용
+                </button>
+                <button data-type="student" class="tab-btn px-6 py-3 text-lg rounded-r-lg bg-gray-200 hover:bg-emerald-400 hover:text-white">
+                    <span class="mr-2">🎓</span>학생용
+                </button>
+            </div>
+        </section>
+
+        <!-- 안내 영상 섹션 -->
+        <section class="text-center bg-emerald-50 p-8 rounded-2xl shadow-lg mb-12 scroll-animate">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-emerald-700">영상으로 먼저 알아보기</h2>
+            <p class="text-gray-600 mb-6">학교평가가 무엇인지 영상을 통해 쉽고 재미있게 알아보세요!</p>
+            <div id="video-links" class="space-y-4">
+                <!-- 학부모용 영상 링크 및 QR코드 (기본으로 보임) -->
+                <div data-content="parent" class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                    <a href="https://youtu.be/oCzinYQO31o?si=NrUz1SIJDB49Z8wc" target="_blank" class="inline-block bg-red-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-red-600 transition transform hover:scale-105 shadow-md">
+                        <svg class="w-6 h-6 inline-block mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418 c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768 C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.861-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M10,15.464V8.536L16,12L10,15.464z"></path></svg>
+                        학부모용 영상 보기
+                    </a>
+                    <div class="bg-white p-2 rounded-lg shadow-md">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://youtu.be/oCzinYQO31o?si=NrUz1SIJDB49Z8wc" alt="학부모용 영상 QR코드" class="w-24 h-24 md:w-28 md:h-28">
+                    </div>
+                </div>
+                <!-- 학생용 영상 링크 및 QR코드 (초기 숨김) -->
+                <div data-content="student" class="hidden flex flex-row flex-wrap justify-center items-center gap-6">
+                    <a href="https://youtu.be/-TL_hNQOOiA?si=GUmZLX3JPfPeUKzk" target="_blank" class="inline-block bg-red-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-red-600 transition transform hover:scale-105 shadow-md">
+                         <svg class="w-6 h-6 inline-block mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418 c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768 C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.861-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M10,15.464V8.536L16,12L10,15.464z"></path></svg>
+                        학생용 영상 보기
+                    </a>
+                    <div class="bg-white p-2 rounded-lg shadow-md">
+                         <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://youtu.be/-TL_hNQOOiA?si=GUmZLX3JPfPeUKzk" alt="학생용 영상 QR코드" class="w-24 h-24 md:w-28 md:h-28">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 콘텐츠 카드 섹션 -->
+        <div class="space-y-10">
+
+            <!-- 1. 학교평가란? -->
+            <section id="section1" class="scroll-target bg-white p-8 rounded-2xl shadow-lg scroll-animate flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-blue-100 rounded-full p-6 inline-block">
+                        <svg class="w-20 h-20 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 3L10 3L10 3L10 3M14 3L14 3L14 3L14 3M10 21L10 21L10 21L10 21M14 21L14 21L14 21L14 21M3 10L3 10L3 10L3 10M3 14L3 14L3 14L3 14M21 10L21 10L21 10L21 10M21 14L21 14L21 14L21 14"></path><path d="M12 21a9 9 0 01-9-9V12a9 9 0 1118 0v0a9 9 0 01-9 9z"></path></svg>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">1. 학교평가란 무엇인가요?</h3>
+                    <div data-content="parent">
+                        <p class="text-lg">학교평가는 학교의 교육 활동을 함께 진단하고, 학교가 더 발전할 수 있는 방법을 고민하여 다음 교육 활동에 반영하는 <strong class="text-blue-600">소통과 발전의 과정</strong>입니다.</p>
+                        <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li><strong>목적:</strong> 학교 구성원이 함께 잘된 점과 부족한 점을 찾아 학교 교육의 질을 높입니다.</li>
+                            <li><strong>역할:</strong> 자녀들이 학교생활을 더 행복하고 의미 있게 만들도록 돕습니다.</li>
+                        </ul>
+                    </div>
+                    <div data-content="student" class="hidden">
+                        <p class="text-lg">학교평가는 우리 학교를 위한 ‘<strong class="text-blue-600">레벨업 프로젝트</strong>’예요! 우리가 직접 학교의 좋은 점과 바꿀 점을 이야기해서, 더 신나고 멋진 학교를 만드는 활동이죠.</p>
+                         <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li><strong>미션:</strong> 학교생활을 더 즐겁고 행복하게 만들기!</li>
+                            <li><strong>효과:</strong> 우리의 의견으로 학교가 실제로 변해요!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2. 누가 참여하나요? -->
+            <section id="section2" class="scroll-target bg-white p-8 rounded-2xl shadow-lg scroll-animate flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-green-100 rounded-full p-6 inline-block">
+                        <svg class="w-20 h-20 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.125-1.274-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.125-1.274.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">2. 누가 학교평가에 참여하나요?</h3>
+                     <p class="text-lg">학교평가의 주인은 바로 <strong class="text-green-600">학생, 학부모, 교직원 모두</strong>입니다. 우리 모두가 학교의 중요한 구성원이기 때문입니다. 함께 의견을 내고 발전 방향을 찾는 것이 중요합니다.</p>
+                </div>
+            </section>
+
+            <!-- 3. 왜 참여해야 하나요? -->
+            <section id="section3" class="scroll-target bg-white p-8 rounded-2xl shadow-lg scroll-animate flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-yellow-100 rounded-full p-6 inline-block">
+                        <svg class="w-20 h-20 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-700">3. 학교평가에 왜 참여해야 하나요?</h3>
+                    <div data-content="parent">
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li><strong>교육 활동 개선:</strong> 학부모님의 소중한 의견이 반영되어야 교육의 질이 향상됩니다.</li>
+                            <li><strong>행복한 학교:</strong> 우리 아이들이 더 행복하고 안전하게 생활하는 학교를 만들 수 있습니다.</li>
+                            <li><strong>학교의 미래:</strong> 적극적인 관심과 참여가 행복한 우리 학교의 내일을 만드는 시작점입니다.</li>
+                        </ul>
+                    </div>
+                    <div data-content="student" class="hidden">
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                           <li><strong>꿀잼 학교 만들기:</strong> "이런 수업하면 재밌겠다!", "이런 놀이도 하고 싶어요!" 여러분의 아이디어가 학교를 더 재미있게 만들어요.</li>
+                           <li><strong>안전하고 즐거운 학교:</strong> 우리가 직접 "여기는 위험해요", "이렇게 하면 더 신나요"라고 말해서 더 안전하고 즐거운 학교를 만들 수 있어요.</li>
+                           <li><strong>내가 바로 학교의 주인:</strong> 여러분의 한마디가 모여 학교의 미래를 바꿀 수 있는 엄청난 힘이 된답니다!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 어떻게 참여할 수 있나요? -->
+            <section id="section4" class="scroll-target bg-white p-8 rounded-2xl shadow-lg scroll-animate flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/3 text-center">
+                     <div class="bg-purple-100 rounded-full p-6 inline-block">
+                        <svg class="w-20 h-20 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-700">4. 학교평가는 어떻게 참여할 수 있나요?</h3>
+                    <div data-content="parent">
+                        <p class="text-lg mb-4">다양한 방법으로 학교 교육에 참여하고 의견을 주실 수 있습니다.</p>
+                        <ul class="list-decimal list-inside space-y-2">
+                           <li>자녀의 학교생활에 관심을 갖고 수시로 대화 나누기</li>
+                           <li>학부모 총회, 학부모회, 학교장 간담회 등에 참여하여 의견 제시하기</li>
+                           <li>학교에서 보내드리는 <strong class="text-purple-600">온라인/서면 설문조사에 꼭 참여</strong>하기</li>
+                        </ul>
+                    </div>
+                    <div data-content="student" class="hidden">
+                         <p class="text-lg mb-4">여러분의 생각을 보여줄 기회는 아주 많아요!</p>
+                        <ul class="list-decimal list-inside space-y-2">
+                            <li><strong>평소에:</strong> 선생님이나 친구들에게 학교에 대한 생각을 자주 이야기해요.</li>
+                            <li><strong>회의 시간에:</strong> 학급 회의나 학생 회의에서 자신 있게 손을 들고 의견을 말해요!</li>
+                            <li><strong>설문조사 찬스:</strong> 학년 말에 하는 <strong class="text-purple-600">학교평가 설문조사</strong>는 생각을 솔직하게 전할 수 있는 가장 중요한 기회예요! 꼭 참여해요.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. 결과는 어떻게 활용되나요? -->
+            <section id="section5" class="scroll-target bg-white p-8 rounded-2xl shadow-lg scroll-animate flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-pink-100 rounded-full p-6 inline-block">
+                       <svg class="w-20 h-20 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4 text-pink-700">5. 학교평가 결과는 어떻게 활용되고 어디서 확인하나요?</h3>
+                    <div data-content="parent">
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li><strong>결과 활용:</strong> 제시해주신 의견은 종합하여 <strong class="text-pink-600">다음 학년도 학교 교육 계획에 반영</strong>됩니다.</li>
+                            <li><strong>결과 확인:</strong> 학교평가 결과는 <strong class="text-pink-600">학교 홈페이지</strong>에서 확인하실 수 있습니다.</li>
+                        </ul>
+                    </div>
+                     <div data-content="student" class="hidden">
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li><strong>우리의 의견이 마법처럼!:</strong> 여러분의 소중한 의견은 <strong class="text-pink-600">내년도 학교 운영 계획에 실제로 반영</strong>돼요. 급식이 바뀌고, 새로운 활동이 생기는 진짜 변화를 만들 수 있어요!</li>
+                            <li><strong>결과 확인은 필수!:</strong> 우리의 목소리가 어떻게 반영되었는지 <strong class="text-pink-600">학교 홈페이지</strong>에서 꼭 확인해보세요!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- 하단 워터마크 -->
+    <footer class="text-center py-8">
+        <p class="text-gray-500 text-sm">서울가동초 백인규</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 대상별 콘텐츠 전환 기능
+            const userTypeSelector = document.getElementById('user-type-selector');
+            const contentElements = document.querySelectorAll('[data-content]');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            userTypeSelector.addEventListener('click', (e) => {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const type = button.dataset.type;
+
+                // 버튼 활성화 스타일 변경
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.type === type) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // 콘텐츠 보이기/숨기기
+                contentElements.forEach(el => {
+                    if (el.dataset.content === type) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+            });
+
+            // 스크롤 애니메이션 기능
+            const scrollElements = document.querySelectorAll('.scroll-animate');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // 10% 보였을 때 애니메이션 실행
+            });
+
+            scrollElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // 네비게이션 메뉴 부드러운 스크롤
+            document.querySelectorAll('#nav-menu a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
